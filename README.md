@@ -28,6 +28,10 @@ npm run build:single   # gói bản chơi đơn thành một tệp HTML trong di
 - **Luân hồi**: nâng cấp vĩnh viễn, thân thế mới, và có thể gặp mộ của chính mình ở kiếp trước.
 - **Chơi mạng**: Trấn Yêu Tháp (hợp tác) và Luận đạo (đánh nhau).
 
+## Giao diện và độ mượt
+
+Trong Cài đặt có mục **Hình ảnh**: *Tự động* đo nhịp khung hình và tự giảm độ nét, số hạt, quầng sáng khi máy không theo kịp; *Nhẹ* dành cho máy yếu. Hiệu ứng menu chỉ dùng `transform` và `opacity`. Tranh phong cảnh và biểu tượng vẽ bằng mã trong `public/js/art.js`, không có tệp ảnh.
+
 ## Chống lặp
 
 `Seen` trong `rng.js` giữ dấu vân tay của mọi thứ đã sinh ra và lưu qua các kiếp. Công pháp, pháp bảo, trùm, trận địa, thiên kiếp, số phận và kỳ ngộ đã gặp sẽ bị loại khi sinh cái mới. Kỳ ngộ viết tay chỉ hiện một lần, sau đó tiếp tục bằng các tổ hợp nhân vật × tình huống × biến số.

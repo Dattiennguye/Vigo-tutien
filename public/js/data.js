@@ -167,17 +167,18 @@ export const AFFIX = ['Cuồng Bạo', 'Hộ Giáp', 'Hấp Huyết', 'Thần T�
 
 // ---- Trận địa ----
 export const BIOMES = [
-  { ten: 'Trúc Lâm', san: '#48694f', dom: '#557a59', vat: '#2f4a38', vien: '#22382b', kieu: 'truc' },
-  { ten: 'Tuyết Nguyên', san: '#8ba6b5', dom: '#9db7c4', vat: '#5e7c8e', vien: '#48616f', kieu: 'da' },
-  { ten: 'Hỏa Sơn', san: '#5c3c38', dom: '#6d4740', vat: '#33211f', vien: '#241716', kieu: 'da' },
-  { ten: 'Cổ Mộ', san: '#4b4d57', dom: '#565966', vat: '#2f313a', vien: '#1f2027', kieu: 'cot' },
-  { ten: 'Sa Mạc', san: '#a58a5c', dom: '#b4996a', vat: '#745d38', vien: '#59472a', kieu: 'da' },
-  { ten: 'Đào Hoa Cốc', san: '#6c5a6b', dom: '#7c687a', vat: '#4a394a', vien: '#342834', kieu: 'cay' },
-  { ten: 'Vân Hải', san: '#5f7f97', dom: '#7092aa', vat: '#3c566b', vien: '#2a3f50', kieu: 'cot' },
-  { ten: 'Thâm Uyên', san: '#2f3a4e', dom: '#38455c', vat: '#1b2230', vien: '#10151f', kieu: 'tinh' },
-  { ten: 'Đầm Lầy', san: '#4c5a3f', dom: '#59694a', vat: '#2e3826', vien: '#20281a', kieu: 'cay' },
-  { ten: 'Tinh Không', san: '#38345a', dom: '#443f6c', vat: '#211e3a', vien: '#151328', kieu: 'tinh' }
+  { ten: 'Trúc Lâm', san: '#2f7d6b', dom: '#5cb08a', vat: '#1d5449', vien: '#123a34', kieu: 'truc' },
+  { ten: 'Tuyết Nguyên', san: '#7d9fd6', dom: '#c3dcf5', vat: '#5273ab', vien: '#34507f', kieu: 'da' },
+  { ten: 'Hỏa Sơn', san: '#55283f', dom: '#87465a', vat: '#371729', vien: '#220d1b', kieu: 'da' },
+  { ten: 'Cổ Mộ', san: '#4a4568', dom: '#77709b', vat: '#2f2b47', vien: '#1d1a2e', kieu: 'cot' },
+  { ten: 'Sa Mạc', san: '#b5824f', dom: '#dcb27a', vat: '#83562f', vien: '#61321f', kieu: 'da' },
+  { ten: 'Đào Hoa Cốc', san: '#7c4774', dom: '#b07ba2', vat: '#54304f', vien: '#471b36', kieu: 'cay' },
+  { ten: 'Vân Hải', san: '#4a78c4', dom: '#8fbcec', vat: '#2f528f', vien: '#1f3762', kieu: 'cot' },
+  { ten: 'Thâm Uyên', san: '#232a52', dom: '#454f8c', vat: '#151a36', vien: '#0c0f22', kieu: 'tinh' },
+  { ten: 'Đầm Lầy', san: '#4c7a52', dom: '#86a968', vat: '#2f5238', vien: '#1d3626', kieu: 'cay' },
+  { ten: 'Tinh Không', san: '#432d78', dom: '#7a54b4', vat: '#291a4d', vien: '#180f30', kieu: 'tinh' }
 ];
+export const MAU_NOI = { thon: '#f08a3c', cho: '#e0a021', tong: '#7c6cf0', bi: '#d8408c', mach: '#2fa7c9', duoc: '#2fae74', mo: '#6a6480', son: '#e2533a', an: '#c0603f' };
 export const OBJ = {
   diet: ['Trừ Yêu', 'Hạ sạch mọi đợt yêu thú', '殺'], sinhton: ['Sinh Tồn', 'Sống sót tới khi hết giờ', '生'],
   hotran: ['Hộ Trận', 'Bảo vệ linh trụ ở giữa', '護'], hai: ['Hái Linh Dược', 'Nhặt đủ linh dược giữa bầy yêu', '採'],
