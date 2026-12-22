@@ -3,6 +3,7 @@ import * as D from './data.js';
 import { Sim } from './sim.js';
 import { Renderer } from './render.js';
 import { play, setMode } from './audio.js';
+import { S, xy, khiDoi } from './man.js';
 import { $, esc, icPhep, rung } from './ui.js';
 // chỉ chạm vào DOM khi giá trị thật sự đổi
 const cu = new WeakMap(); function dat(e, k, v) { let m = cu.get(e); if (!m) cu.set(e, m = {}); if (m[k] === v) return; m[k] = v; if (k === 'chu') e.textContent = v; else if (k === 'dai') e.style.transform = `scaleX(${v})`; else if (k === 'an') e.hidden = v; else if (k[0] === '.') e.classList.toggle(k.slice(1), v); else e.style.setProperty(k, v); }
@@ -16,11 +17,11 @@ function bind() {
   addEventListener('keydown', e => { if (!B) return; if (e.target.tagName === 'INPUT') return; keys[e.code] = 1; if (KEY[e.code]) { held |= KEY[e.code]; e.preventDefault(); } if (e.code === 'Escape' && B.solo) B.pause(); });
   addEventListener('keyup', e => { keys[e.code] = 0; if (KEY[e.code]) held &= ~KEY[e.code]; }); addEventListener('blur', () => { for (const k in keys) keys[k] = 0; held = 0; });
   const st = $('#tran'), joy = $('#can'), nub = $('#num'); let id = null, ox = 0, oy = 0; const J = { x: 0, y: 0 }; B_joy = J;
-  st.addEventListener('pointerdown', e => { if (e.target.closest('button,.nutphep')) return; if (e.pointerType === 'mouse') return; if (id !== null || e.clientX > innerWidth * .62) return; id = e.pointerId; ox = e.clientX; oy = e.clientY; joy.style.cssText = `left:${ox}px;top:${oy}px;opacity:1`; nub.style.transform = ''; e.preventDefault(); });
-  st.addEventListener('pointermove', e => { if (e.pointerId !== id) return; let dx = e.clientX - ox, dy = e.clientY - oy; const d = Math.hypot(dx, dy), m = 46; if (d > m) { ox += dx * (1 - m / d) * .35; oy += dy * (1 - m / d) * .35; dx = dx / d * m; dy = dy / d * m; } J.x = d < 7 ? 0 : dx / m; J.y = d < 7 ? 0 : dy / m; nub.style.transform = `translate(${dx}px,${dy}px)`; });
+  st.addEventListener('pointerdown', e => { if (e.target.closest('button,.nutphep')) return; if (e.pointerType === 'mouse') return; const z = xy(e); if (id !== null || z.x > S.w * .58) return; id = e.pointerId; ox = z.x; oy = z.y; joy.style.cssText = `left:${ox}px;top:${oy}px;opacity:1`; nub.style.transform = ''; e.preventDefault(); });
+  st.addEventListener('pointermove', e => { if (e.pointerId !== id) return; const z = xy(e); let dx = z.x - ox, dy = z.y - oy; const d = Math.hypot(dx, dy), m = 46; if (d > m) { ox += dx * (1 - m / d) * .35; oy += dy * (1 - m / d) * .35; dx = dx / d * m; dy = dy / d * m; } J.x = d < 7 ? 0 : dx / m; J.y = d < 7 ? 0 : dy / m; nub.style.transform = `translate(${dx}px,${dy}px)`; });
   const up = e => { if (e.pointerId === id) { id = null; J.x = J.y = 0; joy.style.opacity = 0; joy.style.left = ''; } }; st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
   for (const b of st.querySelectorAll('.nutphep')) { const v = +b.dataset.v; b.addEventListener('pointerdown', e => { held |= v; b.classList.add('nhan'); rung(6); try { b.setPointerCapture(e.pointerId); } catch { } e.preventDefault(); }); const off = () => { held &= ~v; b.classList.remove('nhan'); }; b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); }
-  st.addEventListener('contextmenu', e => e.preventDefault()); addEventListener('resize', () => B?.R.resize());
+  st.addEventListener('contextmenu', e => e.preventDefault()); khiDoi(() => B?.R.resize());
   $('#tudong').onclick = () => { auto = auto ? 0 : 1; B?.onAuto?.(auto); $('#tudong').classList.toggle('bat', !!auto); }; $('#dung').onclick = () => B?.pause?.(); $('#tieptuc').onclick = () => B?.pause?.(false); $('#bocuoc').onclick = () => B?.quit?.();
 }
 let B_joy = { x: 0, y: 0 }, bound = false;

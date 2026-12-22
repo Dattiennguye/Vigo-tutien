@@ -9,7 +9,7 @@ const SINH = { 0: 2, 2: 1, 1: 3, 3: 4, 4: 0 }; // hệ a sinh hệ b
 export const ltk = L => Math.pow(1.55, L.realm);
 export const power = L => L.realm * 3 + L.stage;
 export const dao = L => D.THIEN_DAO[L.dao][2];
-export const newMeta = () => ({ v: 1, seen: [], diem: 0, up: {}, kiep: [], ks: 0, mo: null, best: 0, tl: { ev: 0, boss: 0, cp: 0, pb: 0, phi: 0 }, opt: { nhac: 1, tieng: 1, auto: 1, ten: '', rung: 1, hh: 'auto', nut: 1 } });
+export const newMeta = () => ({ v: 1, seen: [], diem: 0, up: {}, kiep: [], ks: 0, mo: null, best: 0, tl: { ev: 0, boss: 0, cp: 0, pb: 0, phi: 0 }, opt: { nhac: 1, tieng: 1, auto: 1, ten: '', rung: 1, hh: 'auto', nut: 1, chieu: 'ngang' } });
 
 export class Life {
   constructor(meta, L = null) { this.meta = meta; this.seen = meta.seenObj || (meta.seenObj = new Seen(meta.seen)); this.L = L; this.r = new RNG(L ? L.rs : newSeed()); }
@@ -63,7 +63,7 @@ export class Life {
   newMap() {
     const L = this.L, r = this.r, vuc = Math.min(3, Math.floor(L.realm / 2)), pts = [];
     const kinds = ['thon', 'cho', 'tong', 'bi', 'mach', 'duoc', 'mo', 'son', 'an', r.pick(['bi', 'son', 'an', 'thon']), r.pick(['bi', 'mo', 'mach'])];
-    for (const k of kinds) { let b = null, bd = -1; for (let i = 0; i < 30; i++) { const p = { x: r.f(.11, .89), y: r.f(.09, .88) }, d = Math.min(1, ...pts.map(q => Math.hypot((q.x - p.x) * 1.0, (q.y - p.y) * 1.15))); if (d > bd) { bd = d; b = p; } } pts.push(b); }
+    for (const k of kinds) { let b = null, bd = -1; for (let i = 0; i < 90; i++) { const p = { x: r.f(.1, .9), y: r.f(.09, .88) }, d = Math.min(1, ...pts.map(q => Math.hypot((q.x - p.x) * 1.0, (q.y - p.y) * 1.15))); if (d > bd) { bd = d; b = p; } } pts.push(b); }
     const ten = () => this.seen.fresh(() => G.placeName(r), x => 'dd' + x);
     L.map = { vuc, seed: Math.floor(r.next() * 4e9), pal: r.int(0, 5), ten: ten() + ' ' + D.VUC[vuc], loc: kinds.map((k, i) => ({ id: i, k, ten: ten() + ' ' + r.pick(D.LOC[k].suf), x: pts[i].x, y: pts[i].y, dg: r.int(0, 2), het: 0, mark: null })) };
     if (this.meta.mo && !L.co.mo && this.r.chance(vuc ? .6 : .35)) { const m = L.map.loc.find(l => l.k === 'mo'); m.ten = 'Mộ ' + this.meta.mo.ten; m.xua = 1; }

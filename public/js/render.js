@@ -89,7 +89,7 @@ function prop(g, o, kieu, b) {
 
 export class Renderer {
   constructor(cv) { this.cv = cv; this.g = cv.getContext('2d', { alpha: false }); this.fx = []; this.ps = []; this.cam = { x: 0, y: 0 }; this.do_ = 0; this.dem = 0; this.shake = 0; this.resize(); }
-  resize() { const d = Math.min([1, 1.5, 2][HINH.q], window.devicePixelRatio || 1); this.vw = this.cv.clientWidth || innerWidth; this.vh = this.cv.clientHeight || innerHeight; this.cv.width = this.vw * d; this.cv.height = this.vh * d; this.dpr = d; this.z = Math.min(this.vw, this.vh) / (this.vw < this.vh ? 560 : 720); this.z = Math.max(.55, this.z); }
+  resize() { const d = Math.min([1, 1.5, 2][HINH.q], window.devicePixelRatio || 1); this.vw = this.cv.clientWidth || innerWidth; this.vh = this.cv.clientHeight || innerHeight; this.cv.width = this.vw * d; this.cv.height = this.vh * d; this.dpr = d; this.z = Math.min(this.vw, this.vh) / (this.vw < this.vh ? 560 : this.vh < 560 ? 530 : 720); this.z = Math.max(.55, this.z); }
   begin(room) { this.room = room; this.floor = floor(room); this.fx = []; this.ps = []; this.cam = { x: room.W / 2, y: room.H / 2 }; this.obs = room.obs.slice().sort((a, b) => a.y - b.y); }
   // đo nhịp khung hình; chậm kéo dài thì giảm độ nét và số hạt
   nhip(dt) { if (!HINH.tu || HINH.q === 0 || dt <= 0) return; this.do_ += dt; if (++this.dem < 50) return; const tb = this.do_ / this.dem; this.do_ = this.dem = 0; if (tb > .0225 && (this.cham = (this.cham || 0) + 1) >= 2) { this.cham = 0; HINH.q--; this.resize(); document.documentElement.classList.toggle('nhe', HINH.q === 0); } else if (tb <= .0225) this.cham = 0; }

@@ -30,6 +30,8 @@ npm run build:single   # gói bản chơi đơn thành một tệp HTML trong di
 
 ## Giao diện và độ mượt
 
+Game chơi màn hình ngang. Điện thoại đang dọc hoặc khóa xoay thì giao diện tự xoay 90 độ (`public/js/man.js`), chỉ cần cầm ngang máy. Muốn chơi dọc: Cài đặt > Chiều màn hình.
+
 Trong Cài đặt có mục **Hình ảnh**: *Tự động* đo nhịp khung hình và tự giảm độ nét, số hạt, quầng sáng khi máy không theo kịp; *Nhẹ* dành cho máy yếu. Hiệu ứng menu chỉ dùng `transform` và `opacity`. Tranh phong cảnh và biểu tượng vẽ bằng mã trong `public/js/art.js`, không có tệp ảnh.
 
 ## Chống lặp

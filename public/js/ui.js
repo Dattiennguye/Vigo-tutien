@@ -4,6 +4,7 @@ import { skillDesc, relicDesc, skillCd } from './gen.js';
 import { play } from './audio.js';
 import { ic, icPhep, veCanh } from './art.js';
 import { hash } from './rng.js';
+import { S, xy, o as khung } from './man.js';
 export { ic, icPhep };
 export const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 export const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -16,17 +17,17 @@ let bt; export function toast(t, ms = 2400) { const b = $('#bao'); b.textContent
 
 // Gợn sóng khi chạm nút. Chỉ dùng transform/opacity nên nhẹ với máy yếu
 document.addEventListener('pointerdown', e => {
-  const b = e.target.closest?.('button'); if (!b || b.disabled || it || b.classList.contains('dd') || !b.animate) return; const r = b.getBoundingClientRect(), s = document.createElement('span'); s.className = 'song'; s.style.left = e.clientX - r.left + 'px'; s.style.top = e.clientY - r.top + 'px'; b.append(s);
+  const b = e.target.closest?.('button'); if (!b || b.disabled || it || b.classList.contains('dd') || !b.animate) return; const r = khung(b.getBoundingClientRect()), z = xy(e), s = document.createElement('span'); s.className = 'song'; s.style.left = z.x - r.left + 'px'; s.style.top = z.y - r.top + 'px'; b.append(s);
   const k = Math.max(r.width, r.height) / 20; s.animate([{ transform: 'translate(-50%,-50%) scale(0)', opacity: .38 }, { transform: `translate(-50%,-50%) scale(${k})`, opacity: 0 }], { duration: 480, easing: 'ease-out' }).onfinish = () => s.remove();
 });
 document.addEventListener('click', e => { if (e.target.closest?.('button')) rung(8); });
 
 // Chuyển cảnh: quầng màu loang ra từ điểm chạm, đổi màn ở giữa rồi tan đi
-let dx = 0, dy = 0, dang = false; addEventListener('pointerdown', e => { dx = e.clientX; dy = e.clientY; }, true);
+let dx = 0, dy = 0, dang = false; addEventListener('pointerdown', e => { ({ x: dx, y: dy } = xy(e)); }, true);
 export async function quet(giua, chu = '', san = false) {
   if (it || !document.body.animate) return giua?.(); if (dang) return giua?.(); dang = true; const q = document.createElement('div'); q.className = 'quet'; q.innerHTML = `<i></i><i></i>${chu ? `<strong>${esc(chu)}</strong>` : ''}`; document.body.append(q);
   try {
-    const x = dx || innerWidth / 2, y = dy || innerHeight / 2, k = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / 96, T = s => `translate(${x}px,${y}px) scale(${s})`, a = [...q.querySelectorAll('i')];
+    const x = dx || S.w / 2, y = dy || S.h / 2, k = Math.hypot(Math.max(x, S.w - x), Math.max(y, S.h - y)) / 96, T = s => `translate(${x}px,${y}px) scale(${s})`, a = [...q.querySelectorAll('i')];
     const w = a.map((c, i) => c.animate([{ transform: T(0) }, { transform: T(k) }], { duration: san ? 1 : 330, delay: san ? 0 : i * 90, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'both' }).finished); q.querySelector('strong')?.animate([{ transform: 'translateY(26px) scale(.9)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, delay: san ? 0 : 180, easing: 'cubic-bezier(.2,.9,.3,1.3)', fill: 'both' });
     await Promise.race([Promise.all(w), new Promise(r => setTimeout(r, 700))]); giua?.(); await new Promise(r => setTimeout(r, chu ? 300 : 50)); q.style.pointerEvents = 'none'; q.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 260, easing: 'ease-out', fill: 'both' }); setTimeout(() => q.remove(), 270);
   } finally { dang = false; }
@@ -39,7 +40,7 @@ export function phao(g, n = 22) {
 // Mở tấm thông tin; trả về giá trị data-r của nút được bấm
 export function ask(html, { on, dong = false, cls = '' } = {}) {
   return new Promise(res => {
-    const l = document.createElement('div'); l.className = 'phu-lop'; l.innerHTML = `<div class="to ${cls}" role="dialog" aria-modal="true">${dong ? `<button class="dongx" aria-label="Đóng">${ic('dong')}</button>` : ''}${html}</div>`; $('#lop').append(l); let xong = false;
+    const l = document.createElement('div'); l.className = 'phu-lop'; l.innerHTML = `<div class="to ${cls}" role="dialog" aria-modal="true">${dong ? `<button class="dongx" aria-label="Đóng">${ic('dong')}</button>` : ''}${html}</div>`; const an_ = $('.to>.anh', l); if (an_) { const t = document.createElement('div'); t.className = 'than'; while (an_.nextSibling) t.append(an_.nextSibling); an_.after(t); an_.parentElement.classList.add('coanh'); } $('#lop').append(l); let xong = false;
     const close = v => { if (xong) return; xong = true; removeEventListener('keydown', kd); if (it) l.remove(); else { l.classList.add('di'); setTimeout(() => l.remove(), 190); } res(v); };
     const kd = e => { if (e.key === 'Escape' && dong && $$('#lop .phu-lop:not(.di)').pop() === l) close(null); }; addEventListener('keydown', kd);
     l.addEventListener('click', e => { if (e.target === l && dong || e.target.closest('.dongx')) return close(null); const b = e.target.closest('[data-r]'); if (b && !b.disabled) { play('nut'); close(b.dataset.r); } }); veCanh(l); on?.(l, close); (l.querySelector('button:not(:disabled):not(.dongx)'))?.focus({ preventScroll: true });
