@@ -1,0 +1,4 @@
+// npm test: chơi tự động nhiều kiếp + thử máy chủ nhiều người
+import { spawnSync } from 'node:child_process'; import { newMeta } from '../public/js/life.js'; import { playLife } from './lives.js'; import { EVENTS, COMBOS } from '../public/js/events.js';
+const ids = EVENTS.map(e => e.id); if (new Set(ids).size !== ids.length) throw new Error('trùng mã kỳ ngộ'); const M = newMeta(), ev = []; const kq = {}; for (let i = 0; i < 12; i++) { const o = playLife(M, .8, ev); kq[o.ket] = (kq[o.ket] || 0) + 1; }
+if (new Set(ev).size !== ev.length) throw new Error('có kỳ ngộ lặp lại'); console.log(`12 kiếp chạy trọn vẹn:`, kq, `${ev.length} kỳ ngộ, không cái nào lặp. Kho: ${EVENTS.length} viết tay + ${COMBOS} tổ hợp.`); process.exit(spawnSync('node', ['test/mang.js', '45'], { stdio: 'inherit' }).status);

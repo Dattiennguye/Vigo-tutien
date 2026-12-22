@@ -1,0 +1,21 @@
+{
+  "name": "vigo-tutien",
+  "version": "1.0.0",
+  "description": "Vigo Tu Tiên - game tu tiên roguelite chơi đơn và online",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node test/run.js",
+    "build:single": "node scripts/build-single.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  },
+  "dependencies": {
+    "ws": "^8.23.4"
+  }
+}
